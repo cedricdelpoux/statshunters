@@ -1,0 +1,35 @@
+---
+import {getEntry} from "astro:content"
+
+const {data} = (await getEntry("statshunters", "statshunters"))!
+const tiles = [...data.square, ...data.cluster, ...data.rest]
+const xs = tiles.map(({x}) => x)
+const ys = tiles.map(({y}) => y)
+const minX = xs.reduce((a, b) => Math.min(a, b))
+const minY = ys.reduce((a, b) => Math.min(a, b))
+const maxX = xs.reduce((a, b) => Math.max(a, b))
+const maxY = ys.reduce((a, b) => Math.max(a, b))
+const toPath = (list) => list.map(({x, y}) => `M${x} ${y}h1v1h-1z`).join("")
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>StatsHunters</title>
+  </head>
+  <body>
+    <h1>StatsHunters</h1>
+    <svg
+      viewBox={`${minX} ${minY} ${maxX - minX + 1} ${maxY - minY + 1}`}
+      style="width: 100%; max-width: 760px"
+    >
+      <path d={toPath(data.rest)} fill="#ff0000"></path>
+      <path d={toPath(data.cluster)} fill="#2ca57e"></path>
+      <path d={toPath(data.square)} fill="#428cf4"></path>
+    </svg>
+    <p>
+      {data.square.length} tiles in the square, {data.cluster.length} in the
+      cluster and {data.rest.length} others.
+    </p>
+  </body>
+</html>
