@@ -1,0 +1,28 @@
+coverage:
+  status:
+    project:
+      default:
+        informational: true
+    patch:
+      default:
+        informational: true
+
+comment:
+  layout: "condensed_header, flags"
+
+flag_management:
+  default_rules:
+    carryforward: true
+  individual_flags:
+    - name: astro-loader-statshunters
+      paths:
+        - packages/astro-loader-statshunters/
+    - name: gatsby-source-statshunters
+      paths:
+        - packages/gatsby-source-statshunters/
+    - name: next-statshunters
+      paths:
+        - packages/next-statshunters/
+    - name: statshunters
+      paths:
+        - packages/statshunters/
